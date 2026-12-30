@@ -1,0 +1,38 @@
+{
+  "name": "mileledger-mobile",
+  "version": "1.0.0",
+  "description": "Capacitor iOS and Android wrapper for the MileLedger freight earnings tracker.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "sync": "npm run build && npx cap sync",
+    "sync:android": "npm run build && npx cap sync android",
+    "sync:ios": "npm run build && npx cap sync ios",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios",
+    "assets": "python3 scripts/generate-assets.py && npx capacitor-assets generate --ios --android --iconBackgroundColor '#0f1c2e' --iconBackgroundColorDark '#0f1c2e' --splashBackgroundColor '#0f1c2e' --splashBackgroundColorDark '#0f1c2e'",
+    "android:debug": "npm run sync:android && cd android && ./gradlew assembleDebug",
+    "android:release": "npm run sync:android && cd android && ./gradlew bundleRelease"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/browser": "^9.0.3",
+    "@capacitor/camera": "^9.0.2",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/splash-screen": "^9.0.3",
+    "@capacitor/status-bar": "^9.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
