@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2732 2732">
+  <rect width="2732" height="2732" fill="#0F1C2E"/>
+  <g transform="translate(1006 860) scale(11.25)">
+    <path d="M10 40h44" stroke="#D4920B" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M14 40V28h22l8 8v4" stroke="#F6F1E7" stroke-width="3" stroke-linejoin="round" fill="none"/>
+    <circle cx="22" cy="42" r="4" fill="#047857"/>
+    <circle cx="42" cy="42" r="4" fill="#047857"/>
+    <path d="M18 22h16" stroke="#D4920B" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="1366" y="1760" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="168" font-weight="700">
+    <tspan fill="#F6F1E7">Mile</tspan><tspan fill="#D4920B">Ledger</tspan>
+  </text>
+  <rect x="1216" y="1810" width="300" height="10" rx="5" fill="#D4920B"/>
+  <text x="1366" y="1910" text-anchor="middle" fill="#D8C7A4" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="52">
+    Freight miles, documents, and net pay
+  </text>
+</svg>
