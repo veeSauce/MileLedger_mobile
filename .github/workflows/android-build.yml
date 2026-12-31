@@ -29,7 +29,9 @@ jobs:
           java-version: 21
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
 
       - name: Install Android SDK 37
         run: |
@@ -61,13 +63,13 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: mileledger-debug-apk
+          name: toramile-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
       - name: Upload release AAB
         uses: actions/upload-artifact@v4
         with:
-          name: mileledger-release-aab
+          name: toramile-release-aab
           path: android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error

@@ -7,16 +7,20 @@ const wwwDir = resolve(root, 'www');
 const defaultUrl = 'https://mile-ledger-ashen.vercel.app';
 
 function resolveAppUrl() {
-  const raw = (process.env.MILELEDGER_APP_URL || defaultUrl).trim();
+  const raw = (
+    process.env.TORAMILE_APP_URL ||
+    process.env.MILELEDGER_APP_URL ||
+    defaultUrl
+  ).trim();
   let parsed;
   try {
     parsed = new URL(raw);
   } catch {
-    throw new Error(`MILELEDGER_APP_URL is not a valid URL: ${raw}`);
+    throw new Error(`TORAMILE_APP_URL is not a valid URL: ${raw}`);
   }
   if (parsed.protocol !== 'https:') {
     throw new Error(
-      `MILELEDGER_APP_URL must use HTTPS (got ${parsed.protocol}). MileLedger mobile is HTTPS-only.`,
+      `TORAMILE_APP_URL must use HTTPS (got ${parsed.protocol}). ToraMile mobile is HTTPS-only.`,
     );
   }
   return parsed.origin;
@@ -33,7 +37,7 @@ if (!existsSync(indexPath)) {
 
 writeFileSync(
   resolve(wwwDir, 'app-config.js'),
-  `window.MILELEDGER_APP_URL = ${JSON.stringify(appUrl)};\n`,
+  `window.TORAMILE_APP_URL = ${JSON.stringify(appUrl)};\n`,
   'utf8',
 );
 
@@ -42,4 +46,4 @@ if (!html.includes('app-config.js')) {
   throw new Error('www/index.html must load app-config.js so Retry uses the configured host.');
 }
 
-console.log(`MileLedger mobile web assets ready. Live host: ${appUrl}`);
+console.log(`ToraMile mobile web assets ready. Live host: ${appUrl}`);

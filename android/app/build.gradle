@@ -7,19 +7,29 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
-def mileledgerStorePath = System.getenv("MILELEDGER_KEYSTORE_PATH")
-def mileledgerStorePassword = System.getenv("MILELEDGER_KEYSTORE_PASSWORD")
-def mileledgerKeyAlias = System.getenv("MILELEDGER_KEY_ALIAS")
-def mileledgerKeyPassword = System.getenv("MILELEDGER_KEY_PASSWORD")
-def mileledgerHasReleaseSigning = [mileledgerStorePath, mileledgerStorePassword, mileledgerKeyAlias, mileledgerKeyPassword].every { value ->
+def firstEnv = { String... names ->
+    for (name in names) {
+        def value = System.getenv(name)
+        if (value != null && value.trim()) {
+            return value
+        }
+    }
+    return null
+}
+
+def toramileStorePath = firstEnv("TORAMILE_KEYSTORE_PATH", "MILELEDGER_KEYSTORE_PATH")
+def toramileStorePassword = firstEnv("TORAMILE_KEYSTORE_PASSWORD", "MILELEDGER_KEYSTORE_PASSWORD")
+def toramileKeyAlias = firstEnv("TORAMILE_KEY_ALIAS", "MILELEDGER_KEY_ALIAS")
+def toramileKeyPassword = firstEnv("TORAMILE_KEY_PASSWORD", "MILELEDGER_KEY_PASSWORD")
+def toramileHasReleaseSigning = [toramileStorePath, toramileStorePassword, toramileKeyAlias, toramileKeyPassword].every { value ->
     value != null && value.trim()
 }
 
 android {
-    namespace = "com.mileledger.app"
+    namespace = "com.toramile.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.mileledger.app"
+        applicationId "com.toramile.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
@@ -33,11 +43,11 @@ android {
     }
     signingConfigs {
         release {
-            if (mileledgerHasReleaseSigning) {
-                storeFile file(mileledgerStorePath)
-                storePassword mileledgerStorePassword
-                keyAlias mileledgerKeyAlias
-                keyPassword mileledgerKeyPassword
+            if (toramileHasReleaseSigning) {
+                storeFile file(toramileStorePath)
+                storePassword toramileStorePassword
+                keyAlias toramileKeyAlias
+                keyPassword toramileKeyPassword
             }
         }
     }
@@ -45,7 +55,7 @@ android {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            if (mileledgerHasReleaseSigning) {
+            if (toramileHasReleaseSigning) {
                 signingConfig signingConfigs.release
             }
         }

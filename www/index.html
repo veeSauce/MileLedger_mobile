@@ -9,9 +9,9 @@
     <meta name="theme-color" content="#0f1c2e" />
     <meta
       name="description"
-      content="MileLedger is offline. Reconnect to load trips, documents, and earnings."
+      content="ToraMile is offline. Reconnect to load trips, documents, and earnings."
     />
-    <title>MileLedger</title>
+    <title>ToraMile</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <style>
       :root {
@@ -126,11 +126,11 @@
   <body>
     <main class="card">
       <img class="mark" src="favicon.svg" alt="" width="88" height="88" />
-      <p class="wordmark">Mile<span>Ledger</span></p>
+      <p class="wordmark">Tora<span>Mile</span></p>
       <hr class="rule" />
       <h1>You're offline</h1>
       <p>
-        MileLedger needs a connection to load trips, Rate Confirmations, Bills of
+        ToraMile needs a connection to load trips, Rate Confirmations, Bills of
         Lading, and earnings. Check your network, then try again.
       </p>
       <button id="retry" type="button">Retry</button>
@@ -140,6 +140,7 @@
       (function () {
         var fallback = "https://mile-ledger-ashen.vercel.app";
         var appUrl =
+          (window.TORAMILE_APP_URL && String(window.TORAMILE_APP_URL)) ||
           (window.MILELEDGER_APP_URL && String(window.MILELEDGER_APP_URL)) ||
           fallback;
         var retry = document.getElementById("retry");
@@ -170,7 +171,7 @@
             .then(function (response) {
               clearTimeout(timer);
               if (response.ok || response.type === "opaque") {
-                setStatus("Reconnected. Opening MileLedger…");
+                setStatus("Reconnected. Opening ToraMile…");
                 goLive();
                 return;
               }

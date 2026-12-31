@@ -3,7 +3,7 @@
     <color name="colorPrimary">#0F1C2E</color>
     <color name="colorPrimaryDark">#0F1C2E</color>
     <color name="colorAccent">#D4920B</color>
-    <color name="mileledger_navy">#0F1C2E</color>
-    <color name="mileledger_amber">#D4920B</color>
-    <color name="mileledger_cream">#F6F1E7</color>
+    <color name="toramile_navy">#0F1C2E</color>
+    <color name="toramile_amber">#D4920B</color>
+    <color name="toramile_cream">#F6F1E7</color>
 </resources>
