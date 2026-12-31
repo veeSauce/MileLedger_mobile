@@ -4,16 +4,20 @@ const DEFAULT_APP_URL = 'https://mile-ledger-ashen.vercel.app';
 const PRODUCTION_HOST = 'mile-ledger-ashen.vercel.app';
 
 function resolveAppUrl(): string {
-  const raw = (process.env.MILELEDGER_APP_URL || DEFAULT_APP_URL).trim();
+  const raw = (
+    process.env.TORAMILE_APP_URL ||
+    process.env.MILELEDGER_APP_URL ||
+    DEFAULT_APP_URL
+  ).trim();
   let parsed: URL;
   try {
     parsed = new URL(raw);
   } catch {
-    throw new Error(`MILELEDGER_APP_URL is not a valid URL: ${raw}`);
+    throw new Error(`TORAMILE_APP_URL is not a valid URL: ${raw}`);
   }
   if (parsed.protocol !== 'https:') {
     throw new Error(
-      `MILELEDGER_APP_URL must use HTTPS (got ${parsed.protocol}). MileLedger mobile is HTTPS-only.`,
+      `TORAMILE_APP_URL must use HTTPS (got ${parsed.protocol}). ToraMile mobile is HTTPS-only.`,
     );
   }
   return parsed.origin;
@@ -50,8 +54,8 @@ const allowNavigation = Array.from(
 );
 
 const config: CapacitorConfig = {
-  appId: 'com.mileledger.app',
-  appName: 'MileLedger',
+  appId: 'com.toramile.app',
+  appName: 'ToraMile',
   webDir: 'www',
   backgroundColor: '#0f1c2e',
   loggingBehavior: 'debug',
@@ -68,7 +72,7 @@ const config: CapacitorConfig = {
     webContentsDebuggingEnabled: false,
     // Chrome-like UA so Google OAuth is not rejected as an embedded WebView.
     overrideUserAgent:
-      'Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.135 Mobile Safari/537.36 MileLedgerApp/1.0',
+      'Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.135 Mobile Safari/537.36 ToraMileApp/1.0',
   },
   ios: {
     backgroundColor: '#0f1c2e',
@@ -77,7 +81,7 @@ const config: CapacitorConfig = {
     limitsNavigationsToAppBoundDomains: false,
     scrollEnabled: true,
     overrideUserAgent:
-      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1 MileLedgerApp/1.0',
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1 ToraMileApp/1.0',
   },
   plugins: {
     SplashScreen: {

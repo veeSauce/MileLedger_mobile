@@ -1,7 +1,7 @@
 {
-  "name": "mileledger-mobile",
+  "name": "toramile-mobile",
   "version": "1.0.0",
-  "description": "Capacitor iOS and Android wrapper for the MileLedger freight earnings tracker.",
+  "description": "Capacitor iOS and Android wrapper for the ToraMile freight earnings tracker.",
   "private": true,
   "type": "module",
   "scripts": {

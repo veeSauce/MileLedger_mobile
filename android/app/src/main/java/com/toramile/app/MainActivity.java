@@ -1,4 +1,4 @@
-package com.mileledger.app;
+package com.toramile.app;
 
 import android.os.Bundle;
 import android.webkit.WebSettings;

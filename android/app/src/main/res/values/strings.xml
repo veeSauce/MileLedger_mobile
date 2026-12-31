@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">MileLedger</string>
-    <string name="title_activity_main">MileLedger</string>
-    <string name="package_name">com.mileledger.app</string>
-    <string name="custom_url_scheme">com.mileledger.app</string>
+    <string name="app_name">ToraMile</string>
+    <string name="title_activity_main">ToraMile</string>
+    <string name="package_name">com.toramile.app</string>
+    <string name="custom_url_scheme">com.toramile.app</string>
 </resources>

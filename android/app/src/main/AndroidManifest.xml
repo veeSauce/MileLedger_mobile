@@ -39,7 +39,7 @@
         </provider>
     </application>
 
-    <!-- Camera and internet only. MileLedger geocodes city/address names and does not read device GPS. -->
+    <!-- Camera and internet only. ToraMile geocodes city/address names and does not read device GPS. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CAMERA" />
