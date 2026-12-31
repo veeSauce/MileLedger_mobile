@@ -154,11 +154,12 @@ Android WebView file chooser accepts PDF and image uploads (`.pdf`, JPEG, PNG, W
 
 `.github/workflows/android-build.yml` runs on pull requests and `main`:
 
-1. `npm ci`
-2. `npm run build`
-3. `npx cap sync android`
-4. `./gradlew assembleDebug`
-5. `./gradlew bundleRelease` (unsigned unless keystore secrets are provided)
+1. Set up Node.js 24, JDK 21, and the Android SDK (`platform-tools` plus API 37)
+2. `npm ci`
+3. `npm run build`
+4. `npx cap sync android`
+5. `./gradlew assembleDebug`
+6. `./gradlew bundleRelease` (unsigned unless keystore secrets are provided)
 
 ## Repository hygiene
 
